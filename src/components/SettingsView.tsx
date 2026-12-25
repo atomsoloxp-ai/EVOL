@@ -118,7 +118,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Settings size={17} color="var(--neon-cyan)" />
             <h2 className="cinzel-title" style={{ fontSize: '1.1rem', color: '#fff', margin: 0 }}>
-              Settings & Calendar
+              Preferences
             </h2>
           </div>
           {savedBanner && (
@@ -147,13 +147,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
             { id: 'PROFILE' as const, label: 'Profile', icon: User },
             { id: 'CALENDAR' as const, label: 'Calendar', icon: Calendar },
             { id: 'TRAINING' as const, label: 'Training', icon: Dumbbell },
-            { id: 'SYSTEM' as const, label: 'System', icon: Database },
+            { id: 'SYSTEM' as const, label: 'App data', icon: Database },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = section === tab.id;
             return (
               <button
                 key={tab.id}
+                aria-pressed={active}
                 type="button"
                 onClick={() => {
                   sound.playClick();
@@ -164,10 +165,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '5px',
-                  padding: '7px 6px',
+                  minHeight: '44px',
+                  padding: '8px 4px',
                   borderRadius: '8px',
                   border: active ? '1px solid var(--neon-cyan)' : '1px solid rgba(255, 255, 255, 0.07)',
-                  background: active ? 'rgba(56, 189, 248, 0.16)' : 'rgba(255, 255, 255, 0.02)',
+                  background: active ? 'rgba(187, 239, 129, 0.16)' : 'rgba(255, 255, 255, 0.02)',
                   color: active ? 'var(--neon-cyan)' : 'var(--text-secondary)',
                   fontFamily: 'var(--font-system)',
                   fontSize: '0.65rem',
@@ -191,7 +193,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
         <form onSubmit={handleSaveSettings} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div className="system-card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <span className="system-title" style={{ fontSize: '0.76rem' }}>
-              IDENTITY & AVATAR CLASS
+              Your profile and avatar
             </span>
 
             {/* Avatar Selector */}
@@ -214,7 +216,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
                       padding: '6px 8px',
                       borderRadius: '8px',
                       border: isSelected ? '1px solid var(--neon-cyan)' : '1px solid rgba(255, 255, 255, 0.08)',
-                      background: isSelected ? 'rgba(56, 189, 248, 0.14)' : 'rgba(255, 255, 255, 0.02)',
+                      background: isSelected ? 'rgba(187, 239, 129, 0.14)' : 'rgba(255, 255, 255, 0.02)',
                       color: '#fff',
                       cursor: 'pointer',
                     }}
@@ -344,8 +346,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
                 gap: '8px',
                 padding: '8px',
                 borderRadius: '8px',
-                background: 'rgba(56, 189, 248, 0.05)',
-                border: '1px solid rgba(56, 189, 248, 0.15)',
+                background: 'rgba(187, 239, 129, 0.05)',
+                border: '1px solid rgba(187, 239, 129, 0.15)',
                 textAlign: 'center',
               }}
             >
@@ -380,7 +382,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
         <form onSubmit={handleSaveSettings} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div className="system-card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <span className="system-title" style={{ fontSize: '0.76rem' }}>
-              WORKOUT ENGINE & EQUIPMENT SETUP
+              Training preferences
             </span>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -459,7 +461,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <ShieldAlert size={15} color="#f87171" />
               <span className="system-title" style={{ fontSize: '0.76rem' }}>
-                JOINT & INJURY PROTECTION FILTERS
+                Movement limitations
               </span>
             </div>
             <p style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', margin: 0 }}>
@@ -504,7 +506,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ initialSection = 'PR
       {section === 'SYSTEM' && (
         <div className="system-card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <span className="system-title" style={{ fontSize: '0.76rem' }}>
-            AUDIO, SIMULATION & DATA CONTROLS
+            Sound, sample activity and backups
           </span>
 
           {/* Sound Toggle */}

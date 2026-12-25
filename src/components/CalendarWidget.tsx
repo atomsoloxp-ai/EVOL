@@ -137,9 +137,10 @@ export const CalendarWidget: React.FC = () => {
       {/* Today's Anti-Spam Calendar Verification Lock Banner */}
       <div
         className="system-card"
+        data-tour="calendar-slots"
         style={{
-          background: 'linear-gradient(145deg, rgba(14, 21, 35, 0.96), rgba(10, 14, 24, 0.96))',
-          border: '1px solid rgba(56, 189, 248, 0.3)',
+          background: 'linear-gradient(145deg, #1b2218, #151914)',
+          border: '1px solid rgba(216, 255, 101, 0.25)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
@@ -147,10 +148,10 @@ export const CalendarWidget: React.FC = () => {
             <CalendarIcon size={16} color="var(--neon-cyan)" />
             <div>
               <span className="system-title" style={{ fontSize: '0.76rem', display: 'block' }}>
-                DAILY CALENDAR VERIFICATION
+                Daily check-in
               </span>
               <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontFamily: 'var(--font-code)' }}>
-                Date Key: {todayKey} (1 Check-In / Day Lock)
+                {todayKey} · One check-in per day
               </span>
             </div>
           </div>
@@ -171,7 +172,7 @@ export const CalendarWidget: React.FC = () => {
                 fontWeight: 800,
               }}
             >
-              <Lock size={11} /> LOCKED TODAY
+              <Lock size={11} /> Checked in today
             </span>
           ) : (
             <button
@@ -329,6 +330,7 @@ export const CalendarWidget: React.FC = () => {
 
         {/* Weekday Headers */}
         <div
+          data-tour="calendar-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(7, 1fr)',
@@ -388,6 +390,8 @@ export const CalendarWidget: React.FC = () => {
             return (
               <button
                 key={cell.dateKey}
+                aria-label={`${cell.dateKey}${isActiveDay ? ', activity recorded' : ''}`}
+                aria-pressed={isSelected}
                 type="button"
                 onClick={() => {
                   sound.playClick();
@@ -399,16 +403,16 @@ export const CalendarWidget: React.FC = () => {
                   border: isSelected
                     ? '2px solid var(--neon-cyan)'
                     : isToday
-                    ? '1px solid rgba(56, 189, 248, 0.5)'
+                    ? '1px solid rgba(216, 255, 101, 0.45)'
                     : isActiveDay
                     ? '1px solid rgba(52, 211, 153, 0.35)'
                     : '1px solid rgba(255, 255, 255, 0.05)',
                   background: isSelected
-                    ? 'rgba(56, 189, 248, 0.16)'
+                    ? 'rgba(216, 255, 101, 0.14)'
                     : isActiveDay
                     ? 'rgba(52, 211, 153, 0.08)'
                     : isToday
-                    ? 'rgba(56, 189, 248, 0.06)'
+                    ? 'rgba(216, 255, 101, 0.06)'
                     : 'rgba(255, 255, 255, 0.02)',
                   color: '#fff',
                   cursor: 'pointer',
@@ -451,7 +455,7 @@ export const CalendarWidget: React.FC = () => {
                         width: '5px',
                         height: '5px',
                         borderRadius: '50%',
-                        background: '#38bdf8',
+                        background: '#b3cfff',
                       }}
                     />
                   )}
@@ -501,7 +505,7 @@ export const CalendarWidget: React.FC = () => {
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#34d399' }} /> Check-In
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38bdf8' }} /> Workout
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#b3cfff' }} /> Workout
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#a855f7' }} /> Quests
@@ -610,7 +614,7 @@ export const CalendarWidget: React.FC = () => {
       </div>
 
       {/* Streak Protection Card */}
-      <div className="system-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="system-card" data-tour="calendar-streak" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <Flame size={18} color="#f97316" />
           <div>
@@ -628,9 +632,9 @@ export const CalendarWidget: React.FC = () => {
             style={{
               fontFamily: 'var(--font-code)',
               fontSize: '0.65rem',
-              color: '#38bdf8',
-              background: 'rgba(56, 189, 248, 0.1)',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
+              color: '#b3cfff',
+              background: 'rgba(179, 207, 255, 0.1)',
+              border: '1px solid rgba(179, 207, 255, 0.3)',
               borderRadius: '6px',
               padding: '5px 8px',
               display: 'inline-flex',

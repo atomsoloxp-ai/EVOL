@@ -18,7 +18,7 @@ export const SystemAlertModal: React.FC = () => {
             particleCount: 80,
             spread: 70,
             origin: { y: 0.6 },
-            colors: ['#00e5ff', '#a855f7', '#fbbf24', '#38bdf8'],
+            colors: ['#bbef81', '#a855f7', '#fbbf24', '#74b889'],
           });
         } catch (e) {
           // Ignore
@@ -46,7 +46,7 @@ export const SystemAlertModal: React.FC = () => {
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(3, 4, 8, 0.82)',
+        backgroundColor: 'rgba(3, 7, 2, 0.82)',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
         display: 'flex',
@@ -65,7 +65,7 @@ export const SystemAlertModal: React.FC = () => {
           width: '100%',
           border: `2px solid ${borderColor}`,
           boxShadow: `0 0 35px ${borderColor}55`,
-          background: 'rgba(10, 13, 22, 0.96)',
+          background: '#1b2118',
           padding: '24px',
           display: 'flex',
           flexDirection: 'column',
@@ -80,7 +80,7 @@ export const SystemAlertModal: React.FC = () => {
         <div className="hud-corner-br" />
 
         {/* Close icon */}
-        <button
+        <button aria-label="Close notification"
           onClick={closeSystemModal}
           style={{
             position: 'absolute',
@@ -92,7 +92,7 @@ export const SystemAlertModal: React.FC = () => {
             cursor: 'pointer',
           }}
         >
-          <X size={18} />
+          <X size={18} aria-hidden="true" />
         </button>
 
         {/* Header icon and title */}
@@ -148,7 +148,7 @@ export const SystemAlertModal: React.FC = () => {
             {systemModal.statBonus.strength ? (
               <span
                 style={{
-                  background: 'rgba(0, 229, 255, 0.1)',
+                  background: 'rgba(216, 255, 101, 0.1)',
                   border: '1px solid var(--neon-cyan)',
                   borderRadius: '6px',
                   padding: '3px 8px',
@@ -214,7 +214,7 @@ export const SystemAlertModal: React.FC = () => {
           className={isPenalty ? 'btn-danger-outline' : isLevelUp ? 'btn-system-purple' : 'btn-system'}
           style={{ width: '100%', marginTop: '8px' }}
         >
-          Got It
+          Continue
         </button>
       </div>
     </div>

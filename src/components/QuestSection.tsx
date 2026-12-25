@@ -180,8 +180,8 @@ export const QuestSection: React.FC = () => {
             padding: '6px 14px',
             fontSize: '0.72rem',
             animation: 'pulse 1.8s infinite',
-            background: 'linear-gradient(90deg, #00e5ff, #38bdf8)',
-            boxShadow: '0 0 14px rgba(0, 229, 255, 0.6)',
+            background: 'var(--neon-cyan)',
+            boxShadow: '0 0 14px rgba(187, 239, 129, 0.6)',
           }}
         >
           <Zap size={13} style={{ display: 'inline', marginRight: '4px' }} />
@@ -220,7 +220,7 @@ export const QuestSection: React.FC = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <h2 className="cinzel-title" style={{ fontSize: '1.1rem', color: '#fff', margin: 0 }}>
-              Daily Goals
+              Today's progress
             </h2>
           </div>
 
@@ -229,15 +229,20 @@ export const QuestSection: React.FC = () => {
               fontFamily: 'var(--font-code)',
               fontSize: '0.72rem',
               color: completedCount === totalQuests.length ? '#34d399' : 'var(--neon-cyan)',
-              background: 'rgba(56, 189, 248, 0.08)',
+              background: 'rgba(187, 239, 129, 0.08)',
               padding: '3px 8px',
               borderRadius: '6px',
-              border: '1px solid rgba(56, 189, 248, 0.2)',
+              border: '1px solid rgba(187, 239, 129, 0.2)',
               fontWeight: 700,
             }}
           >
             {completedCount} / {totalQuests.length} Done
           </span>
+        </div>
+        <progress aria-label="Daily goals completed" max={Math.max(1, totalQuests.length)} value={completedCount} style={{ width: '100%', height: '7px', accentColor: 'var(--neon-cyan)', marginTop: '12px' }} />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' }}>
+          <button className="btn-system-outline" onClick={() => document.getElementById('daily-training')?.focus()}>Go to workout</button>
+          <button className="btn-system-outline" onClick={() => document.getElementById('daily-habits')?.focus()}>Log a habit</button>
         </div>
       </div>
 
@@ -247,8 +252,8 @@ export const QuestSection: React.FC = () => {
           className="system-card"
           style={{
             border: '2px solid var(--neon-cyan)',
-            background: 'rgba(10, 15, 26, 0.98)',
-            boxShadow: '0 0 28px rgba(56, 189, 248, 0.35)',
+            background: '#191d19',
+            boxShadow: '0 0 28px rgba(187, 239, 129, 0.35)',
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
@@ -490,7 +495,7 @@ export const QuestSection: React.FC = () => {
                 whiteSpace: 'nowrap',
               }}
             >
-              Verify Now
+              Open check-in
             </button>
           </div>
         </div>
@@ -502,13 +507,16 @@ export const QuestSection: React.FC = () => {
           className="system-card"
           style={{
             padding: '12px 14px',
-            background: 'rgba(16, 20, 32, 0.95)',
-            border: '1px solid rgba(0, 229, 255, 0.25)',
+            background: 'var(--bg-surface-glass)',
+            border: '1px solid rgba(187, 239, 129, 0.25)',
           }}
         >
-          <div
+          <button
+            type="button"
+            aria-expanded={isBlueprintOpen}
             onClick={() => setIsBlueprintOpen(!isBlueprintOpen)}
             style={{
+              background: 'transparent', border: 0, width: '100%', textAlign: 'left', padding: '6px 0',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -519,7 +527,7 @@ export const QuestSection: React.FC = () => {
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <span style={{ fontSize: '0.78rem', color: 'var(--neon-cyan)', fontWeight: 700 }}>
-                📋 Today&apos;s Assigned Plan: {assignedPlan.sessionName}
+                Today's plan · {assignedPlan.sessionName}
               </span>
               <span
                 style={{
@@ -543,10 +551,10 @@ export const QuestSection: React.FC = () => {
                 flexShrink: 0,
               }}
             >
-              <span>{isBlueprintOpen ? 'Hide' : 'View Plan'}</span>
+              <span>{isBlueprintOpen ? 'Hide exercises' : 'View exercises'}</span>
               {isBlueprintOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </div>
-          </div>
+          </button>
 
           {isBlueprintOpen && (
             <div style={{ marginTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '10px' }}>
@@ -604,11 +612,11 @@ export const QuestSection: React.FC = () => {
       )}
 
       {/* Main Quests Section */}
-      <div>
+      <div id="daily-training" tabIndex={-1}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
           <Sparkles size={14} color="var(--neon-cyan)" />
           <span className="system-title" style={{ fontSize: '0.72rem' }}>
-            TODAY&apos;S WORKOUT
+            Assigned workout
           </span>
         </div>
 
@@ -626,7 +634,7 @@ export const QuestSection: React.FC = () => {
                 borderColor: isClaimed
                   ? 'rgba(52, 211, 153, 0.4)'
                   : isMet
-                  ? 'rgba(56, 189, 248, 0.4)'
+                  ? 'rgba(187, 239, 129, 0.4)'
                   : 'var(--border-subtle)',
               }}
             >
@@ -651,7 +659,7 @@ export const QuestSection: React.FC = () => {
                     padding: '8px 12px',
                     borderRadius: '8px',
                     background: 'rgba(0, 0, 0, 0.4)',
-                    border: '1px solid rgba(0, 229, 255, 0.2)',
+                    border: '1px solid rgba(187, 239, 129, 0.2)',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -683,7 +691,7 @@ export const QuestSection: React.FC = () => {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '5px',
-                            background: 'linear-gradient(90deg, #00e5ff, #38bdf8)',
+                            background: 'var(--neon-cyan)',
                             color: '#000',
                             border: 'none',
                             borderRadius: '6px',
@@ -745,7 +753,7 @@ export const QuestSection: React.FC = () => {
                               display: 'flex',
                               alignItems: 'center',
                               gap: '4px',
-                              background: 'linear-gradient(90deg, #00e5ff, #38bdf8)',
+                              background: 'var(--neon-cyan)',
                               color: '#000',
                               border: 'none',
                               borderRadius: '6px',
@@ -859,11 +867,11 @@ export const QuestSection: React.FC = () => {
       </div>
 
       {/* Auxiliary Recovery & Habit Quests */}
-      <div>
+      <div id="daily-habits" tabIndex={-1}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
           <Flame size={14} color="var(--shadow-purple)" />
           <span className="system-title" style={{ fontSize: '0.72rem' }}>
-            DAILY HABITS
+            Daily habits
           </span>
         </div>
 
@@ -884,7 +892,7 @@ export const QuestSection: React.FC = () => {
                 className="system-card"
                 style={{
                   padding: '12px 14px',
-                  background: 'rgba(15, 18, 28, 0.85)',
+                  background: 'var(--bg-surface-glass)',
                   border: isClaimed
                     ? '1px solid rgba(52, 211, 153, 0.4)'
                     : '1px solid rgba(255, 255, 255, 0.08)',
@@ -892,7 +900,7 @@ export const QuestSection: React.FC = () => {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    {isHydration && <Droplets size={16} color="#38bdf8" />}
+                    {isHydration && <Droplets size={16} color="#b3cfff" />}
                     {isProtein && <Beef size={16} color="#fb923c" />}
                     {isSleep && <Moon size={16} color="#a78bfa" />}
                     <h4 style={{ fontSize: '0.88rem', color: '#fff', fontWeight: 700, margin: 0 }}>
@@ -924,7 +932,7 @@ export const QuestSection: React.FC = () => {
                         style={{
                           width: `${pct}%`,
                           background:
-                            current >= target ? '#34d399' : 'linear-gradient(90deg, #a855f7, #00e5ff)',
+                            current >= target ? '#d8ff65' : 'linear-gradient(90deg, #b3cfff, #d8ff65)',
                         }}
                       />
                     </div>

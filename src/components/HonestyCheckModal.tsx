@@ -25,7 +25,7 @@ export const HonestyCheckModal: React.FC<HonestyCheckModalProps> = ({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(5, 7, 12, 0.9)',
+        background: 'rgba(3, 7, 2, 0.82)',
         backdropFilter: 'blur(8px)',
         display: 'flex',
         alignItems: 'center',
@@ -38,9 +38,9 @@ export const HonestyCheckModal: React.FC<HonestyCheckModalProps> = ({
         style={{
           width: '100%',
           maxWidth: '420px',
-          background: 'linear-gradient(145deg, rgba(20, 10, 15, 0.98), rgba(12, 6, 10, 0.98))',
-          border: '2px solid #ef4444',
-          boxShadow: '0 0 30px rgba(239, 68, 68, 0.4)',
+          background: 'var(--bg-surface-1)',
+          border: '1px solid var(--border-subtle)',
+          boxShadow: '0 16px 60px rgba(0,0,0,.36)',
           padding: '22px 20px',
           position: 'relative',
         }}
@@ -54,14 +54,14 @@ export const HonestyCheckModal: React.FC<HonestyCheckModalProps> = ({
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
           <div
             style={{
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid #ef4444',
+              background: 'var(--bg-surface-2)',
+              border: '1px solid var(--border-subtle)',
               borderRadius: '8px',
               padding: '6px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#f87171',
+              color: 'var(--neon-cyan)',
             }}
           >
             <AlertTriangle size={20} />
@@ -71,7 +71,7 @@ export const HonestyCheckModal: React.FC<HonestyCheckModalProps> = ({
               style={{
                 fontFamily: 'var(--font-system)',
                 fontSize: '0.68rem',
-                color: '#f87171',
+                color: 'var(--neon-cyan)',
                 letterSpacing: '0.12em',
                 fontWeight: 800,
               }}
@@ -79,7 +79,7 @@ export const HonestyCheckModal: React.FC<HonestyCheckModalProps> = ({
               QUICK CONFIRMATION
             </span>
             <h3 className="cinzel-title" style={{ fontSize: '1.15rem', color: '#fff', margin: 0 }}>
-              Confirm Completion
+              Confirm goal completion
             </h3>
           </div>
         </div>
@@ -126,7 +126,7 @@ export const HonestyCheckModal: React.FC<HonestyCheckModalProps> = ({
               borderColor: 'rgba(255, 255, 255, 0.15)',
             }}
           >
-            I Need More Time
+            Back to goal
           </button>
 
           <button
@@ -139,13 +139,13 @@ export const HonestyCheckModal: React.FC<HonestyCheckModalProps> = ({
             style={{
               padding: '8px',
               fontSize: '0.75rem',
-              background: '#dc2626',
-              border: '1px solid #ef4444',
+              background: '#354e2a',
+              border: '1px solid var(--border-subtle)',
               color: '#fff',
               fontWeight: 800,
             }}
           >
-            Yes, I Completed It
+            Claim reward
           </button>
         </div>
       </div>

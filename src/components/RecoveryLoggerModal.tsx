@@ -38,7 +38,7 @@ export const RecoveryLoggerModal: React.FC = () => {
       <div className="system-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 className="cinzel-title" style={{ fontSize: '1.15rem', color: '#fff', margin: 0 }}>
-            Recovery Check-In
+            Readiness preview
           </h2>
 
           <div
@@ -62,8 +62,8 @@ export const RecoveryLoggerModal: React.FC = () => {
             marginTop: '8px',
             padding: '6px 10px',
             borderRadius: '6px',
-            background: 'rgba(0, 229, 255, 0.04)',
-            border: '1px solid rgba(0, 229, 255, 0.15)',
+            background: 'rgba(187, 239, 129, 0.04)',
+            border: '1px solid rgba(187, 239, 129, 0.15)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -106,13 +106,14 @@ export const RecoveryLoggerModal: React.FC = () => {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '4px' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--neon-cyan)' }}>
-                <Moon size={13} /> Sleep
+                <Moon size={13} /> Last night's sleep
               </span>
               <strong style={{ color: '#fff' }}>{sleepHours}h</strong>
             </div>
             <input
               type="range"
               min="3"
+              aria-label="Last night's sleep in hours"
               max="12"
               step="0.5"
               value={sleepHours}
@@ -125,13 +126,14 @@ export const RecoveryLoggerModal: React.FC = () => {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '4px' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--shadow-purple)' }}>
-                <Heart size={13} /> Energy
+                <Heart size={13} /> Energy today
               </span>
               <strong style={{ color: '#fff' }}>{subjectiveReadiness} / 10</strong>
             </div>
             <input
               type="range"
               min="1"
+              aria-label="Today's energy from one to ten"
               max="10"
               step="1"
               value={subjectiveReadiness}
@@ -151,6 +153,7 @@ export const RecoveryLoggerModal: React.FC = () => {
               <input
                 type="number"
                 min="20"
+                aria-label="Heart rate variability in milliseconds"
                 max="150"
                 value={hrvMs}
                 onChange={(e) => setHrvMs(parseInt(e.target.value) || 60)}
@@ -176,6 +179,7 @@ export const RecoveryLoggerModal: React.FC = () => {
                 type="number"
                 min="0"
                 max="350"
+                aria-label="Protein consumed today in grams"
                 value={proteinGrams}
                 onChange={(e) => setProteinGrams(parseInt(e.target.value) || 0)}
                 style={{
@@ -193,7 +197,7 @@ export const RecoveryLoggerModal: React.FC = () => {
 
           <button type="submit" className="btn-system" style={{ width: '100%', padding: '10px', marginTop: '4px' }}>
             <Sparkles size={14} />
-            <span>Save Check-In (+75 XP)</span>
+            <span>Save recovery check-in</span>
           </button>
         </form>
       </div>
@@ -202,7 +206,7 @@ export const RecoveryLoggerModal: React.FC = () => {
       {nutrition.recentLogs && nutrition.recentLogs.length > 0 && (
         <div className="system-card">
           <span className="system-title" style={{ fontSize: '0.78rem', display: 'block', marginBottom: '8px' }}>
-            RECENT CHECK-INS
+            Previous check-ins
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {nutrition.recentLogs.slice(0, 5).map((log) => (

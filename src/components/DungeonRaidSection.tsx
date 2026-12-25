@@ -42,7 +42,7 @@ export const DungeonRaidSection: React.FC = () => {
           flexDirection: 'column',
           justifyContent: 'space-between',
           border: '2px solid var(--neon-cyan)',
-          boxShadow: '0 0 30px rgba(0, 229, 255, 0.35)',
+          boxShadow: 'none',
         }}
       >
         <div className="hud-corner-tl" />
@@ -53,7 +53,7 @@ export const DungeonRaidSection: React.FC = () => {
         {/* Top Overlay Tag */}
         <div
           style={{
-            background: 'rgba(7, 8, 13, 0.85)',
+            background: 'rgba(16, 19, 16, 0.88)',
             backdropFilter: 'blur(8px)',
             padding: '6px 12px',
             borderRadius: '6px',
@@ -85,7 +85,7 @@ export const DungeonRaidSection: React.FC = () => {
         {/* Bottom Challenge Info Card inside Banner */}
         <div
           style={{
-            background: 'rgba(7, 8, 13, 0.9)',
+            background: 'rgba(16, 19, 16, 0.92)',
             backdropFilter: 'blur(12px)',
             padding: '12px',
             borderRadius: '10px',
@@ -132,7 +132,9 @@ export const DungeonRaidSection: React.FC = () => {
 
       {/* Quick Action + Compact Rewards */}
       <div className="system-card" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <a className="btn-system" href="#workout">Log your workout</a>
+        <details><summary style={{cursor: 'pointer'}}>Preset workout shortcut</summary>
+          <p style={{margin: '10px 0'}}>This saves a 45-minute bench session with three sets: 100 kg × 8, 105 kg × 8 and 110 kg × 6.</p>
           <button
             onClick={simulateQuickStrike}
             className="btn-system"
@@ -140,9 +142,11 @@ export const DungeonRaidSection: React.FC = () => {
             disabled={dungeonGate.cleared}
           >
             <Zap size={16} />
-            <span>Log Quick Workout</span>
+            <span>Save this preset workout</span>
           </button>
 
+        </details>
+        <div>
           {dungeonGate.cleared && (
             <button
               onClick={resetGateBoss}
@@ -167,7 +171,7 @@ export const DungeonRaidSection: React.FC = () => {
             borderTop: '1px solid rgba(255, 255, 255, 0.06)',
           }}
         >
-          <div style={{ padding: '6px', background: 'rgba(0, 229, 255, 0.06)', borderRadius: '6px' }}>
+          <div style={{ padding: '6px', background: 'rgba(216, 255, 101, 0.07)', borderRadius: '6px' }}>
             <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>REWARD</div>
             <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--neon-cyan)' }}>
               +{dungeonGate.rewards.xp} XP

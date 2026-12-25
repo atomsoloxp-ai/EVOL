@@ -308,12 +308,12 @@ export const WorkoutLoggerModal: React.FC = () => {
       <div className="system-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 className="cinzel-title" style={{ fontSize: '1.15rem', color: '#fff', margin: 0 }}>
-            {editingSessionId ? 'Edit Workout' : 'Log Workout'}
+            {editingSessionId ? 'Edit saved workout' : 'Session details'}
           </h2>
 
           <div
             style={{
-              background: 'rgba(0, 229, 255, 0.1)',
+              background: 'rgba(187, 239, 129, 0.1)',
               border: '1px solid var(--neon-cyan)',
               borderRadius: '6px',
               padding: '4px 8px',
@@ -327,15 +327,19 @@ export const WorkoutLoggerModal: React.FC = () => {
         </div>
 
         {/* Quick Presets row */}
-        <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginTop: '18px' }}>
+          <strong>Start from a template</strong>
+          <button type="button" className="btn-system-outline" onClick={() => document.getElementById('workout-history')?.focus()}>View history</button>
+        </div>
+        <div style={{ display: 'flex', gap: '6px', marginTop: '14px', flexWrap: 'wrap' }} aria-label="Workout templates" role="group">
           <button
             type="button"
             onClick={() => applyPreset('SYSTEM_PLAN')}
             className="btn-system"
-            style={{ flex: 1.4, padding: '5px', fontSize: '0.65rem', background: 'rgba(0, 229, 255, 0.15)', border: '1px solid var(--neon-cyan)', color: 'var(--neon-cyan)' }}
+            style={{ flex: 1.4, padding: '5px', fontSize: '0.65rem', background: 'rgba(187, 239, 129, 0.15)', border: '1px solid var(--neon-cyan)', color: 'var(--neon-cyan)' }}
             title="Load today's recommended exercises"
           >
-            ⚡ Today&apos;s Plan
+            Use today's plan
           </button>
           <button
             type="button"
@@ -365,7 +369,7 @@ export const WorkoutLoggerModal: React.FC = () => {
             type="button"
             onClick={() => applyPreset('DELOAD')}
             className="btn-system-outline"
-            style={{ flex: 1, padding: '5px', fontSize: '0.65rem', borderColor: '#38bdf8' }}
+            style={{ flex: 1, padding: '5px', fontSize: '0.65rem', borderColor: 'var(--border-subtle)' }}
           >
             Light
           </button>
@@ -375,8 +379,9 @@ export const WorkoutLoggerModal: React.FC = () => {
         <form onSubmit={handleSubmit} style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', gap: '10px' }}>
             <div style={{ flex: 2 }}>
-              <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Session Name</label>
+              <label htmlFor="workout-name" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Workout name</label>
               <input
+                id="workout-name"
                 type="text"
                 value={workoutName}
                 onChange={(e) => {
@@ -398,8 +403,9 @@ export const WorkoutLoggerModal: React.FC = () => {
             </div>
 
             <div style={{ flex: 1 }}>
-              <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Duration (min)</label>
+              <label htmlFor="workout-minutes" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Minutes</label>
               <input
+                id="workout-minutes"
                 type="number"
                 min="10"
                 max="240"
@@ -462,7 +468,7 @@ export const WorkoutLoggerModal: React.FC = () => {
                       type="button"
                       onClick={() => addSet(exIdx)}
                       style={{
-                        background: 'rgba(0, 229, 255, 0.1)',
+                        background: 'rgba(187, 239, 129, 0.1)',
                         border: '1px solid var(--neon-cyan)',
                         color: 'var(--neon-cyan)',
                         borderRadius: '4px',
@@ -640,12 +646,12 @@ export const WorkoutLoggerModal: React.FC = () => {
       </div>
 
       {/* Workout History with Full Sets, Effort, and Edit Capability */}
-      <div className="system-card">
+      <div className="system-card" id="workout-history" tabIndex={-1}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <History size={15} color="var(--neon-cyan)" />
             <span className="system-title" style={{ fontSize: '0.8rem' }}>
-              WORKOUT HISTORY ({training.workoutHistory.length})
+              Previous workouts ({training.workoutHistory.length})
             </span>
           </div>
         </div>
@@ -676,7 +682,7 @@ export const WorkoutLoggerModal: React.FC = () => {
                         background:
                           w.source === 'ATOM_OS_VERIFIED'
                             ? 'rgba(52, 211, 153, 0.15)'
-                            : 'rgba(0, 229, 255, 0.1)',
+                            : 'rgba(187, 239, 129, 0.1)',
                         color: w.source === 'ATOM_OS_VERIFIED' ? '#34d399' : 'var(--neon-cyan)',
                         fontFamily: 'var(--font-code)',
                       }}

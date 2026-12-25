@@ -48,7 +48,7 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
       label: 'Strength',
       value: rpg.stats.strength,
       icon: Zap,
-      color: '#38bdf8',
+      color: '#d8ff65',
     },
     {
       key: 'endurance' as const,
@@ -75,7 +75,11 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', padding: '0 16px' }}>
-      {/* Avatar & Character Identity Card */}
+      <nav aria-label="Progress sections" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {Object.entries({ 'profile-stats': 'Fitness stats', 'profile-streak': 'Streaks', 'profile-readiness': 'Readiness' }).map(([id, label]) => (
+          <button key={id} className="btn-system-outline" onClick={() => document.getElementById(id)?.scrollIntoView()}>{label}</button>
+        ))}
+      </nav>
       <div className="system-card">
         <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
           {/* Avatar Portrait with Aura */}
@@ -186,7 +190,7 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <span className="system-title" style={{ fontSize: '0.85rem' }}>
-              FITNESS STATS
+              <span id="profile-stats">Fitness stats</span>
             </span>
           </div>
 
@@ -274,7 +278,7 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Flame size={15} color="#f97316" />
             <span className="system-title" style={{ fontSize: '0.8rem' }}>
-              CONSISTENCY & STREAKS
+              <span id="profile-streak">Consistency and streaks</span>
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -288,8 +292,8 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
                 fontFamily: 'var(--font-code)',
                 fontSize: '0.62rem',
                 color: 'var(--neon-cyan)',
-                background: 'rgba(56, 189, 248, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                background: 'rgba(216, 255, 101, 0.1)',
+                border: '1px solid rgba(216, 255, 101, 0.3)',
                 borderRadius: '4px',
                 padding: '3px 7px',
                 cursor: 'pointer',
@@ -325,9 +329,9 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
                 style={{
                   fontFamily: 'var(--font-code)',
                   fontSize: '0.62rem',
-                  color: '#38bdf8',
-                  background: 'rgba(56, 189, 248, 0.12)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                  color: '#b3cfff',
+                  background: 'rgba(179, 207, 255, 0.12)',
+                  border: '1px solid rgba(179, 207, 255, 0.3)',
                   borderRadius: '4px',
                   padding: '3px 7px',
                   cursor: 'pointer',
@@ -465,9 +469,9 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
       <div className="system-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <HeartPulse size={15} color={readiness.score < 50 ? '#ef4444' : '#38bdf8'} />
+            <HeartPulse size={15} color={readiness.score < 50 ? '#ef4444' : '#d8ff65'} />
             <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>
-              DAILY READINESS & RECOVERY
+              <span id="profile-readiness">Today’s readiness</span>
             </span>
           </div>
 
@@ -476,7 +480,7 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
               fontFamily: 'var(--font-system)',
               fontSize: '0.95rem',
               fontWeight: 800,
-              color: readiness.score < 50 ? '#ef4444' : readiness.score < 75 ? '#fbbf24' : '#38bdf8',
+              color: readiness.score < 50 ? '#ef4444' : readiness.score < 75 ? '#ffd094' : '#d8ff65',
             }}
           >
             {readiness.score} / 100
@@ -490,7 +494,7 @@ export const HunterProfileCard: React.FC<HunterProfileCardProps> = ({ onNavigate
               style={{
                 width: `${readiness.score}%`,
                 background:
-                  readiness.score < 50 ? '#ef4444' : readiness.score < 75 ? '#fbbf24' : '#38bdf8',
+                  readiness.score < 50 ? '#ef4444' : readiness.score < 75 ? '#ffd094' : '#d8ff65',
               }}
             />
           </div>

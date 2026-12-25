@@ -32,7 +32,7 @@ export const AiCoachChat: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Terminal size={16} color="var(--neon-cyan)" />
             <span className="system-title" style={{ fontSize: '0.8rem' }}>
-              AI FITNESS COACH
+              Choose your coaching style
             </span>
           </div>
         </div>
@@ -142,7 +142,7 @@ export const AiCoachChat: React.FC = () => {
       </div>
 
       {/* Quick Prompts */}
-      <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '4px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingBottom: '4px' }}>
         <button
           onClick={() => sendQuickPrompt('Evaluate my current readiness and recovery score')}
           className="btn-system-outline"
@@ -184,7 +184,8 @@ export const AiCoachChat: React.FC = () => {
       <form onSubmit={handleSend} style={{ display: 'flex', gap: '8px' }}>
         <input
           type="text"
-          placeholder="Ask your coach anything..."
+          aria-label="Your question for the coach"
+          placeholder="Ask about your training or recovery"
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           style={{

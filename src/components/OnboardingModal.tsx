@@ -100,7 +100,7 @@ export const OnboardingModal: React.FC = () => {
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(5, 7, 12, 0.94)',
+        background: 'rgba(3, 7, 2, 0.88)',
         backdropFilter: 'blur(12px)',
         display: 'flex',
         alignItems: 'center',
@@ -114,9 +114,9 @@ export const OnboardingModal: React.FC = () => {
         style={{
           width: '100%',
           maxWidth: '520px',
-          background: 'linear-gradient(145deg, rgba(13, 17, 28, 0.98), rgba(8, 10, 18, 0.98))',
-          border: '2px solid var(--neon-cyan)',
-          boxShadow: '0 0 40px rgba(0, 229, 255, 0.35)',
+          background: 'var(--bg-surface-1)',
+          border: '1px solid var(--border-subtle)',
+          boxShadow: '0 16px 60px rgba(0,0,0,.36)',
           padding: '24px 20px',
           position: 'relative',
         }}
@@ -133,7 +133,7 @@ export const OnboardingModal: React.FC = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              background: 'rgba(0, 229, 255, 0.1)',
+              background: 'rgba(216, 255, 101, 0.1)',
               border: '1px solid var(--border-cyan)',
               padding: '3px 10px',
               borderRadius: '20px',
@@ -146,13 +146,13 @@ export const OnboardingModal: React.FC = () => {
             }}
           >
             <Sparkles size={12} />
-            GETTING STARTED
+            Step {step} of 3
           </div>
           <h1
             className="cinzel-title"
             style={{ fontSize: '1.35rem', fontWeight: 900, color: '#fff', margin: 0 }}
           >
-            Setup Profile
+            {['Create your profile', 'Set your starting point', 'Personalize your training'][step - 1]}
           </h1>
 
           {/* Stepper Dots */}
@@ -211,7 +211,7 @@ export const OnboardingModal: React.FC = () => {
               <input
                 type="text"
                 className="input-system"
-                placeholder="e.g. Getting Stronger Every Day, Consistency First..."
+                placeholder="e.g. Make time for movement"
                 value={hunterTitle}
                 onChange={(e) => setHunterTitle(e.target.value)}
               />
@@ -225,7 +225,7 @@ export const OnboardingModal: React.FC = () => {
                 {[
                   { id: 'monarch' as const, name: 'Power', color: 'var(--neon-cyan)', url: '/assets/avatar-monarch.jpg' },
                   { id: 'assassin' as const, name: 'Agile', color: '#a855f7', url: '/assets/avatar-assassin.jpg' },
-                  { id: 'knight' as const, name: 'Balanced', color: '#38bdf8', url: '/assets/avatar-knight.jpg' },
+                  { id: 'knight' as const, name: 'Balanced', color: '#b3cfff', url: '/assets/avatar-knight.jpg' },
                 ].map((a) => (
                   <div
                     key={a.id}
@@ -330,7 +330,7 @@ export const OnboardingModal: React.FC = () => {
 
               <div>
                 <label className="stat-label" style={{ display: 'block', marginBottom: '6px' }}>
-                  CURRENT WT (KG)
+                  Current weight (kg)
                 </label>
                 <input
                   type="number"
@@ -345,7 +345,7 @@ export const OnboardingModal: React.FC = () => {
 
               <div>
                 <label className="stat-label" style={{ display: 'block', marginBottom: '6px' }}>
-                  TARGET WT (KG)
+                  Target weight (kg)
                 </label>
                 <input
                   type="number"
@@ -378,7 +378,7 @@ export const OnboardingModal: React.FC = () => {
                       sound.playClick();
                     }}
                     style={{
-                      background: fitnessGoal === g.id ? 'rgba(0, 229, 255, 0.15)' : 'rgba(255, 255, 255, 0.03)',
+                      background: fitnessGoal === g.id ? 'rgba(216, 255, 101, 0.14)' : 'rgba(255, 255, 255, 0.03)',
                       border: fitnessGoal === g.id ? '1px solid var(--neon-cyan)' : '1px solid rgba(255, 255, 255, 0.08)',
                       borderRadius: '6px',
                       padding: '8px 10px',

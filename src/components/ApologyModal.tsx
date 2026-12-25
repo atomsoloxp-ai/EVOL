@@ -128,7 +128,7 @@ export const ApologyModal: React.FC<ApologyModalProps> = ({
               className="cinzel-title"
               style={{ fontSize: '1.35rem', color: '#fff', margin: 0, letterSpacing: '0.04em' }}
             >
-              Stay Honest With Your Progress
+              Review your activity
             </h2>
           </div>
         </div>
@@ -163,7 +163,8 @@ export const ApologyModal: React.FC<ApologyModalProps> = ({
           <textarea
             className="input-system"
             rows={3}
-            placeholder="Type the sentence above..."
+            aria-label="Activity reminder"
+            placeholder="Enter the reminder shown above"
             value={currentText}
             onChange={(e) => setCurrentText(e.target.value)}
             onPaste={handlePaste}
@@ -216,7 +217,7 @@ export const ApologyModal: React.FC<ApologyModalProps> = ({
               }}
             >
               <Lock size={13} style={{ display: 'inline', marginRight: '4px' }} />
-              Confirm
+              Submit reminder
             </button>
           </div>
         </form>

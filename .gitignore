@@ -47,3 +47,6 @@ android/**/build/
 .env
 .env.*
 !.env.example
+
+# Vercel
+.vercel

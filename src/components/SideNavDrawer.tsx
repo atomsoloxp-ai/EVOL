@@ -56,14 +56,14 @@ export const SideNavDrawer: React.FC<SideNavDrawerProps> = ({
   }> = [
     {
       id: 'HUNTER',
-      label: 'Hunter Profile',
+      label: 'My progress',
       subLabel: 'Character stats, rank & milestones',
       icon: Shield,
       accentColor: '#38bdf8',
     },
     {
       id: 'QUESTS',
-      label: 'Daily Goals & Quests',
+      label: 'Daily goals',
       subLabel: 'Workout timer & daily habit goals',
       icon: Swords,
       badge: pendingQuestsCount > 0 ? `${pendingQuestsCount} Active` : 'Done ✓',
@@ -72,7 +72,7 @@ export const SideNavDrawer: React.FC<SideNavDrawerProps> = ({
     {
       id: 'CALENDAR',
       label: 'Activity Calendar',
-      subLabel: 'Daily check-in lock & streak history',
+      subLabel: 'Check-ins, training days and streak history',
       icon: Calendar,
       badge: isCheckedInToday ? 'Verified ✓' : 'Check-In',
       accentColor: '#34d399',
@@ -80,7 +80,7 @@ export const SideNavDrawer: React.FC<SideNavDrawerProps> = ({
     {
       id: 'DUNGEON',
       label: 'Weekly Challenge',
-      subLabel: 'Boss tonnage raid & rewards',
+      subLabel: 'Weekly lifting volume and raid rewards',
       icon: Flame,
       accentColor: '#f43f5e',
     },
@@ -101,7 +101,7 @@ export const SideNavDrawer: React.FC<SideNavDrawerProps> = ({
     {
       id: 'SYSTEM',
       label: 'AI Coach & Biometrics',
-      subLabel: 'Coach dialogue, BMR/TDEE & ACWR',
+      subLabel: 'Training questions, energy needs and workload',
       icon: Terminal,
       accentColor: '#38bdf8',
     },

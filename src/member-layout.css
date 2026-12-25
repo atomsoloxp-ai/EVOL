@@ -1,0 +1,236 @@
+/* Bridge legacy EVOL component tokens & classes to the UI prototype palette */
+:root {
+  --bg-abyss: #101310;
+  --bg-surface-1: #191d19;
+  --bg-surface-2: #20251f;
+  --bg-surface-3: #2a3324;
+  --bg-surface-glass: #191d19;
+  --bg-surface-glass-heavy: rgba(16, 19, 16, 0.94);
+
+  --neon-cyan: #d8ff65;
+  --neon-cyan-dim: #a9cf3a;
+  --neon-cyan-glow: rgba(216, 255, 101, 0.16);
+  --neon-cyan-deep: rgba(216, 255, 101, 0.06);
+
+  --shadow-purple: #b3cfff;
+  --shadow-purple-dim: #7ea7e8;
+  --shadow-purple-glow: rgba(179, 207, 255, 0.18);
+
+  --gold-s-rank: #ffd094;
+  --gold-glow: rgba(255, 208, 148, 0.18);
+
+  --text-primary: #f2f5ed;
+  --text-secondary: #c5cebd;
+  --text-muted: #a5aea0;
+  --text-cyan: #d8ff65;
+
+  --border-cyan: rgba(216, 255, 101, 0.25);
+  --border-cyan-active: rgba(216, 255, 101, 0.55);
+  --border-subtle: #30372e;
+
+  --font-heading: 'Manrope', system-ui, sans-serif;
+  --font-system: 'Manrope', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-code: ui-monospace, 'Cascadia Code', 'JetBrains Mono', monospace;
+}
+
+html, body {
+  background: #101310;
+  background-image: none;
+  color: #f2f5ed;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  user-select: text;
+}
+
+/* Re-align legacy .system-card inside and outside disclosures */
+.system-card {
+  background: #191d19;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid #30372e;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: none;
+}
+
+.system-card:hover {
+  border-color: #424c3f;
+}
+
+.system-title {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #d8ff65;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+}
+
+.cinzel-title {
+  font-family: 'Manrope', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #f2f5ed;
+}
+
+/* Legacy buttons aligned to prototype buttons */
+.btn-system {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #151a0d;
+  background: #d8ff65;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 16px;
+  min-height: 40px;
+  box-shadow: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-system:hover {
+  transform: none;
+  box-shadow: none;
+  filter: brightness(1.04);
+}
+
+.btn-system-outline {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  background: transparent;
+  color: #f2f5ed;
+  border: 1px solid #48513f;
+  border-radius: 9px;
+  padding: 9px 14px;
+  min-height: 38px;
+  box-shadow: none;
+}
+
+.btn-system-outline:hover {
+  background: #242b21;
+  border-color: #6a775d;
+  color: #f2f5ed;
+}
+
+.btn-system-purple {
+  background: #2a3324;
+  color: #d8ff65;
+  border: 1px solid rgba(216, 255, 101, 0.25);
+  box-shadow: none;
+}
+
+.btn-system-purple:hover {
+  box-shadow: none;
+  background: #333e2c;
+}
+
+.btn-danger-outline {
+  background: #402820;
+  color: #ffb89f;
+  border: 1px solid rgba(255, 184, 159, 0.28);
+  border-radius: 9px;
+  padding: 9px 14px;
+  min-height: 38px;
+  box-shadow: none;
+}
+
+.btn-danger-outline:hover {
+  background: #523328;
+  border-color: rgba(255, 184, 159, 0.5);
+}
+
+.quick-chip-btn {
+  background: #2a3324;
+  border: 1px solid #3c4833;
+  border-radius: 999px;
+  color: #d8ff65;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 11px;
+}
+
+.quick-chip-btn:hover {
+  background: #34402d;
+  border-color: rgba(216, 255, 101, 0.45);
+  transform: none;
+}
+
+/* Legacy progress track */
+.glow-progress-track {
+  background: #35402d;
+  height: 6px;
+}
+
+.glow-progress-fill {
+  background: #d8ff65;
+}
+
+/* Legacy form inputs */
+.input-system {
+  background: #121710;
+  border: 1px solid #3b4534;
+  border-radius: 8px;
+  color: #f2f5ed;
+  padding: 10px 12px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.88rem;
+  min-height: 42px;
+}
+
+.input-system:focus {
+  border-color: #d8ff65;
+  background: #141a12;
+}
+
+.input-system option {
+  background: #191d19;
+  color: #f2f5ed;
+}
+
+/* Strip inner horizontal padding when legacy panels sit inside prototype cards */
+.card > div[style*="padding: 0 16px"],
+details.card > div > div[style*="padding: 0 16px"],
+.embed-flush > div {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.embed-flush {
+  margin-top: 16px;
+}
+
+/* Mobile drawer dismiss backdrop */
+.rail-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  border: 0;
+}
+
+@media (min-width: 851px) {
+  .rail-dismiss {
+    display: none;
+  }
+}
+
+.guide-dismiss {
+  display: none;
+}
+
+@media (max-width: 1250px) {
+  .guide-dismiss {
+    display: block;
+    position: fixed;
+    inset: 80px 0 0 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.45);
+    border: 0;
+  }
+}
+
+@media (max-width: 850px) {
+  .guide-dismiss {
+    inset: 70px 0 0 0;
+  }
+}

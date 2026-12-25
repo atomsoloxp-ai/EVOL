@@ -54,19 +54,19 @@ export const BiometricsPanel: React.FC = () => {
       {/* Biometrics Engine Summary */}
       <div className="system-card">
         <h2 className="cinzel-title" style={{ fontSize: '1.05rem', color: '#fff', margin: 0 }}>
-          Daily Targets
+          Nutrition targets
         </h2>
 
         {/* Compact 4-column Stats Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginTop: '10px', textAlign: 'center' }}>
-          <div style={{ background: 'rgba(0, 229, 255, 0.05)', borderRadius: '8px', padding: '8px 4px' }}>
+          <div style={{ background: 'rgba(216, 255, 101, 0.06)', borderRadius: '8px', padding: '8px 4px' }}>
             <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>BMR</div>
             <div style={{ fontFamily: 'var(--font-system)', fontSize: '0.95rem', color: '#fff', fontWeight: 800 }}>
               {bmrCalc.bmr}
             </div>
           </div>
 
-          <div style={{ background: 'rgba(0, 229, 255, 0.05)', borderRadius: '8px', padding: '8px 4px' }}>
+          <div style={{ background: 'rgba(216, 255, 101, 0.06)', borderRadius: '8px', padding: '8px 4px' }}>
             <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>TDEE</div>
             <div style={{ fontFamily: 'var(--font-system)', fontSize: '0.95rem', color: 'var(--neon-cyan)', fontWeight: 800 }}>
               {bmrCalc.tdee}
@@ -147,7 +147,7 @@ export const BiometricsPanel: React.FC = () => {
                   padding: '8px',
                   borderRadius: '6px',
                   border: profile.fitnessGoal === g.id ? '1px solid var(--neon-cyan)' : '1px solid rgba(255,255,255,0.06)',
-                  background: profile.fitnessGoal === g.id ? 'rgba(0, 229, 255, 0.15)' : 'rgba(255,255,255,0.03)',
+                  background: profile.fitnessGoal === g.id ? 'rgba(216, 255, 101, 0.14)' : 'rgba(255,255,255,0.03)',
                   color: profile.fitnessGoal === g.id ? 'var(--neon-cyan)' : 'var(--text-secondary)',
                   fontFamily: 'var(--font-system)',
                   fontSize: '0.7rem',
@@ -166,7 +166,7 @@ export const BiometricsPanel: React.FC = () => {
       <div className="system-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
           <h2 className="cinzel-title" style={{ fontSize: '1.05rem', color: '#fff', margin: 0 }}>
-            Weekly Volume
+            Training load
           </h2>
           <span
             style={{
@@ -176,7 +176,7 @@ export const BiometricsPanel: React.FC = () => {
               color: training.acwr?.status === 'OVERTRAINING_RISK' ? '#f87171' : 'var(--neon-cyan)',
             }}
           >
-            Balance: {training.acwr?.ratio ?? 1.0}x
+            {training.acwr?.ratio != null ? `Workload ratio: ${training.acwr.ratio}×` : 'Building your baseline'}
           </span>
         </div>
 
@@ -190,7 +190,7 @@ export const BiometricsPanel: React.FC = () => {
 
           <div style={{ padding: '8px 10px', background: 'rgba(255, 255, 255, 0.02)', borderRadius: '8px' }}>
             <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>28-DAY VOLUME</span>
-            <div style={{ fontFamily: 'var(--font-system)', fontSize: '1.05rem', color: '#38bdf8', fontWeight: 800 }}>
+            <div style={{ fontFamily: 'var(--font-system)', fontSize: '1.05rem', color: '#b3cfff', fontWeight: 800 }}>
               {(training.rollingVolume28dKg || 0).toLocaleString()} kg
             </div>
           </div>
@@ -200,7 +200,7 @@ export const BiometricsPanel: React.FC = () => {
         {training.exerciseTrends && Object.keys(training.exerciseTrends).length > 0 && (
           <div style={{ marginTop: '12px' }}>
             <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
-              ESTIMATED MAX LIFT TRENDS
+              Estimated maximum lifts
             </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {Object.entries(training.exerciseTrends).map(([name, data]) => (
@@ -244,7 +244,7 @@ export const BiometricsPanel: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
           <ShieldAlert size={15} color="#f87171" />
           <span className="system-title" style={{ fontSize: '0.78rem' }}>
-            JOINT PROTECTION
+            Joint protection
           </span>
         </div>
 

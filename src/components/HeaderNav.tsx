@@ -9,7 +9,6 @@ import {
   QrCode,
   Sparkles,
   Shield,
-  MoreVertical,
   Menu,
   Calendar,
   CheckCircle2,
@@ -68,7 +67,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenMenu, onNavigate }) 
               gap: '3px',
             }}
           >
-            <MoreVertical size={16} />
             <Menu size={15} />
           </button>
 
@@ -89,7 +87,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ onOpenMenu, onNavigate }) 
               onNavigate?.('CALENDAR');
             }}
             aria-label="Open Activity Calendar"
-            title="Activity Calendar & Anti-Spam Verification"
+            title="View activity calendar"
             style={{
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid var(--border-subtle)',

@@ -44,6 +44,7 @@ export const BottomNavDock: React.FC<BottomNavDockProps> = ({ activeTab, onTabCh
             onClick={() => handleSelect(tab.id)}
             className={`nav-item-btn ${isActive ? 'active' : ''}`}
             aria-label={tab.label}
+            aria-current={isActive ? 'page' : undefined}
           >
             <Icon className="nav-icon" />
             <span>{tab.label}</span>
